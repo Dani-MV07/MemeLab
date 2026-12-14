@@ -11,14 +11,17 @@ class MemesLocalRepository implements MemesRepository {
   final MemesLocalService _servicio;
 
   @override
-  List<Plantilla> obtenerPlantillas() =>
-      List.unmodifiable(_servicio.leerPlantillas().map(_aPlantilla));
+  Future<List<Plantilla>> obtenerPlantillas() async {
+    final dtos = await _servicio.leerPlantillas();
+    return List.unmodifiable(dtos.map(_aPlantilla));
+  }
 
   @override
-  Usuario? buscarUsuario(String apodo, String correo) {
+  Future<Usuario?> buscarUsuario(String apodo, String correo) async {
     final apodoBuscado = apodo.trim().toLowerCase();
     final correoBuscado = correo.trim().toLowerCase();
-    for (final dto in _servicio.leerUsuarios()) {
+    final dtos = await _servicio.leerUsuarios();
+    for (final dto in dtos) {
       if (dto.alias == apodoBuscado &&
           dto.email.toLowerCase() == correoBuscado) {
         return _aUsuario(dto);
