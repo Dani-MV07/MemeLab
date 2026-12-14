@@ -10,8 +10,6 @@ import '../mis_memes/ui/mis_memes_pantalla.dart';
 import '../muro/ui/muro_pantalla.dart';
 import '../plantillas/ui/detalle_plantilla_pantalla.dart';
 import '../plantillas/ui/plantillas_pantalla.dart';
-import '../plantillas/view_models/detalle_plantilla_viewmodel.dart';
-import '../plantillas/view_models/plantillas_viewmodel.dart';
 import 'ui/menu_principal.dart';
 
 GoRouter crearRouter({
@@ -40,20 +38,16 @@ GoRouter crearRouter({
               path: rutaPlantillas,
               name: 'plantillas',
               builder: (context, state) => PlantillasPantalla(
-                viewModel: PlantillasViewModel(
-                  repository,
-                  consulta: state.uri.queryParameters['q'] ?? '',
-                ),
+                repository: repository,
+                consulta: state.uri.queryParameters['q'] ?? '',
               ),
               routes: [
                 GoRoute(
                   path: ':id',
                   name: 'plantilla',
                   builder: (context, state) => DetallePlantillaPantalla(
-                    viewModel: DetallePlantillaViewModel(
-                      repository,
-                      state.pathParameters['id']!,
-                    ),
+                    repository: repository,
+                    id: state.pathParameters['id']!,
                   ),
                 ),
               ],

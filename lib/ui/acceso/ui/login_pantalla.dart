@@ -40,10 +40,11 @@ class _LoginPantallaState extends State<LoginPantalla> {
     super.dispose();
   }
 
-  void _entrar() {
+  Future<void> _entrar() async {
     if (!_formKey.currentState!.validate()) return;
-    final usuario = _viewModel.entrar(_apodo.text, _correo.text);
-    if (usuario != null) widget.onLogin(usuario);
+    final usuario = await _viewModel.entrar(_apodo.text, _correo.text);
+    if (!mounted || usuario == null) return;
+    widget.onLogin(usuario);
   }
 
   @override
@@ -91,8 +92,13 @@ class _LoginPantallaState extends State<LoginPantalla> {
                 ),
               ),
             FilledButton.icon(
-              onPressed: _entrar,
-              icon: const Icon(Icons.login),
+              onPressed: _viewModel.enviando ? null : _entrar,
+              icon: _viewModel.enviando
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.login),
               label: const Text('Entrar'),
             ),
             const SizedBox(height: 24),
